@@ -1,0 +1,13 @@
+{
+  "name": "@microservices/service-registry",
+  "version": "1.0.0",
+  "description": "Service discovery and registration with Consul",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "consul": "^1.2.0",
+    "axios": "^1.6.2"
+  }
+}

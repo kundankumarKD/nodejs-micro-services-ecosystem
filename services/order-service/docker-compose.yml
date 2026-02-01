@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Independent deployment for Order Service
+# Usage: docker-compose -f services/order-service/docker-compose.yml up -d
+
+services:
+  order-service:
+    build:
+      context: ../..
+      dockerfile: ./services/order-service/Dockerfile
+    image: order-service:${VERSION:-latest}
+    container_name: order-service-${INSTANCE:-1}
+    ports:
+      - "${PORT:-3013}:3003"
+    environment:
+      PORT: 3003
+      NODE_ENV: ${NODE_ENV:-production}
+      SERVICE_HOST: order-service
+      DB_HOST: ${DB_HOST:-postgres-order}
+      DB_PORT: 5432
+      DB_NAME: order_service_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://admin:admin@rabbitmq:5672}
+      CONSUL_HOST: ${CONSUL_HOST:-consul}
+      CONSUL_PORT: 8500
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  microservices-network:
+    external: true
+    name: nodejs-micro-services-ecosystem-microservices-network

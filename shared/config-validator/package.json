@@ -1,0 +1,8 @@
+{
+  "name": "@microservices/config-validator",
+  "version": "1.0.0",
+  "description": "Configuration validation utility",
+  "main": "index.js",
+  "author": "",
+  "license": "MIT"
+}

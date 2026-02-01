@@ -1,0 +1,44 @@
+version: '3.8'
+
+# Independent deployment for Product Service
+# Usage: docker-compose -f services/product-service/docker-compose.yml up -d
+
+services:
+  product-service:
+    build:
+      context: ../..
+      dockerfile: ./services/product-service/Dockerfile
+    image: product-service:${VERSION:-latest}
+    container_name: product-service-${INSTANCE:-1}
+    ports:
+      - "${PORT:-3012}:3002"
+    environment:
+      PORT: 3002
+      NODE_ENV: ${NODE_ENV:-production}
+      SERVICE_HOST: product-service
+      DB_HOST: ${DB_HOST:-postgres-product}
+      DB_PORT: 5432
+      DB_NAME: product_service_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      CONSUL_HOST: ${CONSUL_HOST:-consul}
+      CONSUL_PORT: 8500
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  microservices-network:
+    external: true
+    name: nodejs-micro-services-ecosystem-microservices-network

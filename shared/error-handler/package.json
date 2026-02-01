@@ -1,0 +1,9 @@
+{
+  "name": "@microservices/error-handler",
+  "version": "1.0.0",
+  "description": "Shared error handling utilities",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  }
+}

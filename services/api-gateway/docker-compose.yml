@@ -1,0 +1,40 @@
+version: '3.8'
+
+# Independent deployment for API Gateway
+# Usage: docker-compose -f services/api-gateway/docker-compose.yml up -d
+
+services:
+  api-gateway:
+    build:
+      context: ../..
+      dockerfile: ./services/api-gateway/Dockerfile
+    image: api-gateway:${VERSION:-latest}
+    container_name: api-gateway-${INSTANCE:-1}
+    ports:
+      - "${PORT:-3010}:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: ${NODE_ENV:-production}
+      SERVICE_HOST: api-gateway
+      CONSUL_HOST: ${CONSUL_HOST:-consul}
+      CONSUL_PORT: 8500
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-100}
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  microservices-network:
+    external: true
+    name: nodejs-micro-services-ecosystem-microservices-network

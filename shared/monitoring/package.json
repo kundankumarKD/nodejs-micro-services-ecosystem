@@ -1,0 +1,12 @@
+{
+  "name": "@microservices/monitoring",
+  "version": "1.0.0",
+  "description": "Monitoring and metrics collection",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "prom-client": "^15.1.0"
+  }
+}

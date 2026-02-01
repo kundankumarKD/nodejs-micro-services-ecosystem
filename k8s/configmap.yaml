@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: microservices-config
+  namespace: microservices-prod
+data:
+  NODE_ENV: "production"
+  CONSUL_HOST: "consul"
+  CONSUL_PORT: "8500"
+  DB_PORT: "5432"
+  REDIS_PORT: "6379"
+  RABBITMQ_PORT: "5672"
+  JWT_EXPIRES_IN: "24h"
+  RATE_LIMIT_WINDOW_MS: "900000"
+  RATE_LIMIT_MAX_REQUESTS: "100"

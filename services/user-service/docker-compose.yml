@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Independent deployment for User Service
+# Usage: docker-compose -f services/user-service/docker-compose.yml up -d
+
+services:
+  user-service:
+    build:
+      context: ../..
+      dockerfile: ./services/user-service/Dockerfile
+    image: user-service:${VERSION:-latest}
+    container_name: user-service-${INSTANCE:-1}
+    ports:
+      - "${PORT:-3011}:3001"
+    environment:
+      PORT: 3001
+      NODE_ENV: ${NODE_ENV:-production}
+      SERVICE_HOST: user-service
+      DB_HOST: ${DB_HOST:-postgres-user}
+      DB_PORT: 5432
+      DB_NAME: user_service_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      CONSUL_HOST: ${CONSUL_HOST:-consul}
+      CONSUL_PORT: 8500
+      JWT_SECRET: ${JWT_SECRET}
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  microservices-network:
+    external: true
+    name: nodejs-micro-services-ecosystem-microservices-network
